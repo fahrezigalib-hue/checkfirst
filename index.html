@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CheckFirst — AI scam-message triage</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<header>
+  <h1>🛡️ CheckFirst</h1>
+  <p class="tag">Paste a suspicious message. A tiny on-device AI model + safety signals tell you
+  <b>why</b> it looks like a scam — before you tap, transfer, or share a code.</p>
+  <p class="privacy">100% offline · no account · the message never leaves this device</p>
+</header>
+
+<section class="presets">
+  <span>Try:</span>
+  <button data-preset="bank">🏦 Bank OTP scam</button>
+  <button data-preset="courier">📦 Courier APK scam</button>
+  <button data-preset="prize">🎁 Prize scam</button>
+  <button data-preset="legit">🎓 Legit campus note</button>
+</section>
+
+<main>
+  <section class="card input">
+    <label>Sender (optional)<input id="sender" placeholder="+62 812… or BCA"></label>
+    <label>Suspicious message
+      <textarea id="msg" rows="7" placeholder="Paste the WhatsApp / SMS / email text here…"></textarea></label>
+    <div class="row">
+      <button id="copyReport">📋 Copy redacted report</button>
+      <button id="download">⬇ Download report (.txt)</button>
+    </div>
+    <p class="hint">Reports auto-hide OTPs, phone and account numbers, so you can safely warn family or report to your bank.</p>
+  </section>
+
+  <section class="card result">
+    <div class="verdictRow">
+      <div class="gauge"><div id="gaugeFill"></div><span id="score">–</span></div>
+      <div><div id="verdict">Paste a message</div>
+      <div id="nbLine" class="muted"></div></div>
+    </div>
+    <h2>Why — evidence, not just a score</h2>
+    <div id="signals"></div>
+    <h2>Links found</h2>
+    <div id="urls"></div>
+    <h2>What to do</h2>
+    <ul id="actions"></ul>
+    <h2>Words the model weighed</h2>
+    <div id="words" class="muted"></div>
+  </section>
+</main>
+
+<footer>
+  <p><b>How the AI works:</b> a multinomial Naive Bayes classifier trained in your browser on a small
+  labelled English+Indonesian corpus, combined with deterministic safety signals (OTP requests,
+  lookalike domains via edit distance, APK pushes, urgency, money asks). No LLM, no cloud —
+  honest limits: it is a triage aid, not a guarantee. Always verify money or credential
+  requests through official channels you find yourself.</p>
+  <p>Built solo for ForgeHacks December 2026 (AI + Cybersecurity) · MIT</p>
+</footer>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body></html>
